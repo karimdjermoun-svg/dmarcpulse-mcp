@@ -1,0 +1,38 @@
+{
+  "name": "dmarcpulse-mcp",
+  "mcpName": "io.github.karimdjermoun-svg/dmarcpulse-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency stdio MCP server for live DMARC, SPF 10-lookup, DKIM DNS checks & RFC 7489 record generation via DMARCPulse.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "dmarcpulse-mcp": "./src/index.mjs"
+  },
+  "files": [
+    "src/index.mjs",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "dmarc",
+    "spf",
+    "dkim",
+    "email-deliverability",
+    "dns",
+    "dmarcpulse"
+  ],
+  "homepage": "https://getdmarcpulse.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karimdjermoun-svg/dmarcpulse-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/karimdjermoun-svg/dmarcpulse-mcp/issues"
+  }
+}

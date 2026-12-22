@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.karimdjermoun-svg/dmarcpulse-mcp",
+  "description": "Live DMARC, SPF 10-lookup, and DKIM DNS audit & RFC 7489 generator via DMARCPulse.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "dmarcpulse-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/karimdjermoun-svg/dmarcpulse-mcp",
+    "source": "github"
+  }
+}
