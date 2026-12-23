@@ -38,6 +38,31 @@ claude mcp add dmarcpulse -- npx -y dmarcpulse-mcp
 }
 ```
 
+## Run in CI + Live Badge
+
+Use the matching [dmarcpulse-cli GitHub Action](https://github.com/karimdjermoun-svg/dmarcpulse-cli) to gate CI, and this MCP server (`npx -y dmarcpulse-mcp`) to run the same checks from Cursor, Claude Code, or Windsurf:
+
+```yaml
+name: DMARCPulse DNS & DMARC Check
+on: [push, pull_request]
+jobs:
+  dmarcpulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: karimdjermoun-svg/dmarcpulse-cli@v0.1.0
+        with:
+          domain: yourdomain.com
+          strict: "true"
+```
+
+Show a live badge in your README (the image shows the latest stored result for that target, or 'Check Score' if none is stored yet):
+
+```markdown
+[![DMARCPulse email authentication check](https://getdmarcpulse.com/badge/cloudflare.com.svg?size=micro)](https://getdmarcpulse.com/report/cloudflare.com)
+```
+
+Create your own badge at [getdmarcpulse.com/badges](https://getdmarcpulse.com/badges). DMARCPulse reports live DNS records for technical diagnostics only; it is not legal counsel and does not guarantee deliverability.
+
 ## Live Research & Free Browser Tools
 
 - **2026 Primary Research:** [DMARC & BIMI Adoption Benchmark](https://getdmarcpulse.com/benchmarks/dmarc-adoption) — Across 75 high-traffic domains, **78.7%** enforce `p=reject` and **56.0%** publish BIMI records.
