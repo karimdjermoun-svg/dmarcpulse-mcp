@@ -1,5 +1,12 @@
 # dmarcpulse-mcp
 
+<!-- live-badge-marketplace-mesh -->
+[![DMARCPulse Live Trust Badge](https://getdmarcpulse.com/badge/getdmarcpulse.com.svg)](https://getdmarcpulse.com/badges) [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-DMARCPulse%20DNS%2FDMARC%20Action-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/dmarcpulse-dns-dmarc-check)
+
+> **Embed your own live badge:** [Generate a free SVG trust badge at getdmarcpulse.com/badges](https://getdmarcpulse.com/badges) · **CI/CD Gate:** [Install from GitHub Marketplace](https://github.com/marketplace/actions/dmarcpulse-dns-dmarc-check)
+<!-- /live-badge-marketplace-mesh -->
+
+
 Zero-dependency, read-only **Model Context Protocol (MCP)** server for checking live **DMARC**, **SPF (recursive 10-lookup counter)**, and **DKIM** DNS records during AI-assisted builds and deploys. Powered by [DMARCPulse](https://getdmarcpulse.com).
 
 ## Tools Included
