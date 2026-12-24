@@ -66,12 +66,14 @@ function generateDmarcRecord(args) {
   const pctNum = Number.isInteger(args?.pct) && args.pct >= 1 && args.pct <= 100 ? args.pct : undefined;
   const ruaEmail = typeof args?.rua_email === "string" && args.rua_email.includes("@")
     ? args.rua_email.trim()
-    : "dmarc@reports.getdmarcpulse.com";
+    : null;
 
   const tags = [`v=DMARC1`, `p=${policy}`];
   if (sp) tags.push(`sp=${sp}`);
   if (pctNum !== undefined && pctNum !== 100) tags.push(`pct=${pctNum}`);
-  tags.push(`adkim=${adkim}`, `aspf=${aspf}`, `rua=mailto:${ruaEmail}`, `fo=1`);
+  tags.push(`adkim=${adkim}`, `aspf=${aspf}`);
+  if (ruaEmail) tags.push(`rua=mailto:${ruaEmail}`);
+  tags.push(`fo=1`);
 
   const value = tags.join("; ");
   return {
@@ -124,7 +126,7 @@ const TOOLS = [
         pct: { type: "integer", minimum: 1, maximum: 100, description: "Percentage of failing mail to apply policy to (default: 100)" },
         adkim: { type: "string", enum: ["r", "s"], description: "DKIM alignment: r (relaxed, default) or s (strict)" },
         aspf: { type: "string", enum: ["r", "s"], description: "SPF alignment: r (relaxed, default) or s (strict)" },
-        rua_email: { type: "string", description: "Aggregate RUA report email (default: dmarc@reports.getdmarcpulse.com)" }
+        rua_email: { type: "string", description: "Optional aggregate RUA report email (omitted unless supplied)" }
       },
       required: ["domain"]
     }

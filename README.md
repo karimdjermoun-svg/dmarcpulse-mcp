@@ -80,3 +80,8 @@ Create your own badge at [getdmarcpulse.com/badges](https://getdmarcpulse.com/ba
 
 ## License
 MIT
+
+
+### Privacy & Opt-In RUA Reporting
+
+- **RUA reporting is opt-in:** `generate_dmarc_record` omits the `rua` tag unless you explicitly supply `rua_email`, so generated records never send aggregate reports to a third party by default.
